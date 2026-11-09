@@ -1,0 +1,16 @@
+// NBC - RFC 7950 s11: "Obsolete definitions MUST NOT be removed from published modules, since their identifiers
+//       may still be referenced by other modules."
+//       Removed here: typedef old-type, identity old-id, leaf gone-leaf, container gone-container (all
+//       "status obsolete" in the old revision).
+module rfc-obsolete {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:obsolete";
+  prefix obs;
+
+  revision 2025-01-01;
+  revision 2024-01-01;
+
+  container c {
+    leaf keep { type string; }
+  }
+}

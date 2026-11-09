@@ -1,0 +1,15 @@
+// RFC 7950 s11: "A module may be split into a set of submodules or a submodule may be removed, provided the
+//      definitions in the module do not change in any way other than those allowed here."
+//      Reverse of rfc-split: the submodule rfc-merge-sub is removed and its container c is part of the module.
+module rfc-merge {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:merge";
+  prefix mg;
+
+  revision 2025-01-01;
+  revision 2024-01-01;
+
+  container c {
+    leaf a { type string; }
+  }
+}

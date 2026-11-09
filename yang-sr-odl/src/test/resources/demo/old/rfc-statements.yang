@@ -1,0 +1,21 @@
+module rfc-statements {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:statements";
+  prefix sm;
+
+  revision 2024-01-01;
+
+  typedef with-default { type string; default d; }
+
+  container c {
+    leaf default-over-typedef-default { type sm:with-default; }
+    leaf reference-updated { type string; reference "RFC 1"; }
+    leaf default-added { type string; }
+    leaf default-changed { type string; default d; }
+    leaf units-added { type uint32; }
+    leaf units-changed { type uint32; units seconds; }
+    leaf description-changed { type string; description "old text"; }
+    leaf reference-added { type string; }
+    leaf-list default-added-ll { type string; }
+  }
+}

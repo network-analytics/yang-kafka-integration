@@ -1,0 +1,24 @@
+module rfc-enum-bits {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:enum-bits";
+  prefix eb;
+
+  revision 2024-01-01;
+
+  container c {
+    leaf enum-append { type enumeration { enum a; enum b; } }
+    leaf enum-front { type enumeration { enum a; enum b; } }
+    leaf enum-front-explicit {
+      type enumeration { enum a { value 0; } enum b { value 1; } }
+    }
+    leaf enum-reordered { type enumeration { enum a; enum b; } }
+    leaf enum-value-changed { type enumeration { enum a { value 1; } } }
+    leaf bits-reordered { type bits { bit a; bit b; } }
+    leaf bit-position-changed { type bits { bit a { position 1; } } }
+    leaf bits-append { type bits { bit a; bit b; } }
+    leaf bits-front { type bits { bit a; bit b; } }
+    leaf bits-front-explicit {
+      type bits { bit a { position 0; } bit b { position 1; } }
+    }
+  }
+}

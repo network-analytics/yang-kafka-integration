@@ -1,0 +1,17 @@
+module rfc-config {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:config";
+  prefix cf;
+
+  revision 2024-01-01;
+
+  container c {
+    leaf state-to-config { type string; config false; }
+    leaf config-to-state { type string; }
+    leaf mandatory-state-to-config { type string; config false; mandatory true; }
+  }
+  container state-container-to-config {
+    config false;
+    leaf x { type string; }
+  }
+}

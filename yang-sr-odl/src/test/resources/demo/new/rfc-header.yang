@@ -1,0 +1,23 @@
+// RFC 7950 s11: "For any published change, a new "revision" statement (Section 7.1.9) MUST be included in front of
+//      the existing "revision" statements.  If there are no existing "revision" statements, then one MUST be added
+//      to identify the new revision.  Furthermore, any necessary changes MUST be applied to any metadata
+//      statements, including the "organization" and "contact" statements (Sections 7.1.7 and 7.1.8)."
+//
+// Here the module is changed (organization, contact, description and a new optional leaf) WITHOUT a new
+// "revision" statement. Check what the comparator reports for the header changes and for the missing revision.
+module rfc-header {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:header";
+  prefix hd;
+
+  organization "New Organization";
+  contact "new-contact@example.com";
+  description "New description.";
+
+  revision 2024-01-01;
+
+  container c {
+    leaf a { type string; }
+    leaf b { type string; }
+  }
+}

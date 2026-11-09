@@ -1,0 +1,23 @@
+// NBC - the RFC only allows definitions to be added, never removed. Removing is covered by:
+//       RFC 7950 s11: "Note that definitions contained in a module are available to be imported by any other
+//       module and are referenced in "import" statements via the module name."
+//       RFC 7950 s11: "Otherwise, if the semantics of any previous definition are changed (i.e., if a
+//       non-editorial change is made to any definition other than those specifically allowed above), then this
+//       MUST be achieved by a new definition with a new identifier."
+//       RFC 7950 s11: "...changes to published modules are not allowed if they have any potential to cause
+//       interoperability problems between a client using an original specification and a server using an
+//       updated specification."
+//       Removed here: typedef t, grouping g, extension e, feature f, identity i, rpc r, notification n and
+//       action act.
+module rfc-deleted-defs {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:deleted-defs";
+  prefix dd;
+
+  revision 2025-01-01;
+  revision 2024-01-01;
+
+  container c {
+    leaf a { type string; }
+  }
+}

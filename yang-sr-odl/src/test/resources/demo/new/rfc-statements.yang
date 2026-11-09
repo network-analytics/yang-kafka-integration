@@ -1,0 +1,37 @@
+module rfc-statements {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:statements";
+  prefix sm;
+
+  revision 2025-01-01;
+  revision 2024-01-01;
+
+  typedef with-default { type string; default d; }
+
+  container c {
+    // RFC 7950 s11: "A "default" statement may be added to a leaf that does not have a default value (either
+    //      directly or indirectly through its type)."
+    //      Here the typedef already gives the leaf a default value "d", and the leaf now overrides it with "e".
+    leaf default-over-typedef-default { type sm:with-default; default e; }
+    // RFC 7950 s11: "A "reference" statement may be added or updated."  (here: updated)
+    leaf reference-updated { type string; reference "RFC 2"; }
+    // BC - RFC 7950 s11: "A "default" statement may be added to a leaf that does not have a default value
+    //      (either directly or indirectly through its type)."
+    leaf default-added { type string; default d; }
+    // NBC - not in the list of allowed changes; "Otherwise, if the semantics of any previous definition are
+    //      changed (i.e., if a non-editorial change is made to any definition other than those specifically
+    //      allowed above), then this MUST be achieved by a new definition with a new identifier."
+    leaf default-changed { type string; default e; }
+    // BC - RFC 7950 s11: "A "units" statement may be added."
+    leaf units-added { type uint32; units seconds; }
+    // NBC - changing the unit changes the meaning of the value, see "Otherwise ..." above
+    leaf units-changed { type uint32; units minutes; }
+    // BC - RFC 7950 s11: "A "description" statement may be added or changed without changing the semantics of
+    //      the definition."
+    leaf description-changed { type string; description "new text"; }
+    // BC - RFC 7950 s11: "A "reference" statement may be added or updated."
+    leaf reference-added { type string; reference "RFC 7950"; }
+    // BC - same as default-added, for a leaf-list
+    leaf-list default-added-ll { type string; default d; }
+  }
+}

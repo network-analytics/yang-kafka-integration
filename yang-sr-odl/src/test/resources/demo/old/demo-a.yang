@@ -1,0 +1,19 @@
+module demo-a {
+  yang-version 1.1;
+  namespace "urn:demo:a";
+  prefix a;
+
+  revision 2024-01-01;
+
+  container system {
+    leaf name {
+      type string;
+    }
+    leaf mtu {
+      type uint16;
+    }
+    leaf legacy {
+      type string;
+    }
+  }
+}

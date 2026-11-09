@@ -1,0 +1,18 @@
+module rfc-refactor {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:refactor";
+  prefix rf;
+
+  revision 2024-01-01;
+
+  grouping g { leaf a { type string; } leaf b { type int8; } }
+
+  container leafs-to-uses {
+    leaf a { type string; }
+    leaf b { type int8; }
+  }
+  container uses-to-leafs { uses g; }
+  container uses-to-other-grouping { uses g; }
+  container uses-to-nested { uses g; }
+  container node-renamed { leaf a { type string; } }
+}

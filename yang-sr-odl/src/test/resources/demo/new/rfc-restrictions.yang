@@ -1,0 +1,24 @@
+module rfc-restrictions {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:restrictions";
+  prefix rs;
+
+  revision 2025-01-01;
+  revision 2024-01-01;
+
+  // RFC 7950 s11: "A "range", "length", or "pattern" statement may expand the allowed value space."
+  container c {
+    leaf range-expanded { type int32 { range "1..20"; } }      // BC: 1..10 -> 1..20 allows more values
+    leaf range-removed { type int32; }                         // BC: removing the range allows more values
+    // NBC: 1..10 -> 11..20 does not expand the value space, the old values 1..10 become invalid; this is
+    //      a change which is not allowed above, so "Otherwise, if the semantics of any previous definition are
+    //      changed ... then this MUST be achieved by a new definition with a new identifier."
+    leaf range-moved { type int32 { range "11..20"; } }
+    leaf length-expanded { type string { length "1..20"; } }   // BC: 1..10 -> 1..20 allows more values
+    leaf length-removed { type string; }                       // BC: removing the length allows more values
+    leaf pattern-removed { type string; }                      // BC: removing the pattern allows more values
+    // UNKNOWN: whether "[a-z0-9]+" expands "[a-z]+" is a rule of the RFC ("may expand the allowed value
+    //      space") but the comparator does not compare regular expressions, so it can not tell
+    leaf pattern-replaced { type string { pattern "[a-z0-9]+"; } }
+  }
+}

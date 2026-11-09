@@ -1,0 +1,11 @@
+// The submodule is only in the old folder; in the new revision its content is part of the module again.
+submodule rfc-merge-sub {
+  yang-version 1.1;
+  belongs-to rfc-merge { prefix mg; }
+
+  revision 2024-01-01;
+
+  container c {
+    leaf a { type string; }
+  }
+}

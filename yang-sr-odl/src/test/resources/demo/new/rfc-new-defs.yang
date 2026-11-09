@@ -1,0 +1,25 @@
+// BC - RFC 7950 s11: "New typedefs, groupings, rpcs, notifications, extensions, features, and identities may be
+//      added."  (an action is a new data-definition-like node, "New data definition statements may be added if
+//      they do not add mandatory nodes ...")
+// rfc-deleted-defs is the reverse direction.
+module rfc-new-defs {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:new-defs";
+  prefix nd;
+
+  revision 2025-01-01;
+  revision 2024-01-01;
+
+  typedef t { type string; }
+  grouping g { leaf b { type string; } }
+  extension e;
+  feature f;
+  identity i;
+  rpc r { input { leaf i { type string; } } }
+  notification n { leaf i { type string; } }
+
+  container c {
+    leaf a { type string; }
+    action act { }
+  }
+}

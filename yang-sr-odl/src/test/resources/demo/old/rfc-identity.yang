@@ -1,0 +1,13 @@
+module rfc-identity {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:identity";
+  prefix idn;
+
+  revision 2024-01-01;
+
+  typedef t { type int8; }
+
+  container c {
+    leaf a { type idn:t; }
+  }
+}

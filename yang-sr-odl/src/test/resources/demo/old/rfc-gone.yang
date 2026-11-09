@@ -1,0 +1,16 @@
+// NBC - RFC 7950 s11: "Note that definitions contained in a module are available to be imported by any other
+//       module and are referenced in "import" statements via the module name.  Thus, a module name MUST NOT be
+//       changed."
+// This module exists only in the old folder (deleted -> NBC) and rfc-added exists only in the new folder
+// (added -> BC), which is what a rename looks like.
+module rfc-gone {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:gone";
+  prefix gone;
+
+  revision 2024-01-01;
+
+  container c {
+    leaf a { type string; }
+  }
+}

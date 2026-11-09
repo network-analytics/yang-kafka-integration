@@ -1,0 +1,28 @@
+module demo-b {
+  yang-version 1.1;
+  namespace "urn:demo:b";
+  prefix b;
+
+  import demo-types { prefix t; }
+
+  revision 2024-06-01;
+  revision 2024-01-01;
+
+  list interface {
+    key "name";
+    leaf name {
+      type string;
+    }
+    leaf address {
+      type t:ip-text;
+    }
+
+    // NBC - RFC 7950 s11: "New data definition statements may be added if they do not add mandatory nodes
+    //       (Section 3) to existing nodes or at the top level in a module or submodule ..."
+    //       (role is mandatory and added to the existing list "interface")
+    leaf role {
+      type string;
+      mandatory true;
+    }
+  }
+}

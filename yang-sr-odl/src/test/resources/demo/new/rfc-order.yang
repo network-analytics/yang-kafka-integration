@@ -1,0 +1,31 @@
+// RFC 7950 s11: "In statements that have any data definition statements as substatements, those data definition
+//      substatements MUST NOT be reordered.  If new data definition statements are added, they can be added
+//      anywhere in the sequence of existing substatements."
+module rfc-order {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:order";
+  prefix od;
+
+  revision 2025-01-01;
+  revision 2024-01-01;
+
+  // BC: typedefs are not data definition statements, so this rule does not apply to them
+  typedef t2 { type int8; }
+  typedef t1 { type string; }
+
+  container leafs-reordered {    // NBC: leaf a and leaf b are reordered
+    leaf b { type string; }
+    leaf a { type string; }
+  }
+  container node-added {         // BC: new node d is added in the middle, "anywhere in the sequence"
+    leaf a { type string; }
+    leaf d { type string; }
+    leaf b { type string; }
+  }
+  container cases-reordered {    // NBC: case x and case y are reordered
+    choice ch {
+      case y { leaf b { type string; } }
+      case x { leaf a { type string; } }
+    }
+  }
+}

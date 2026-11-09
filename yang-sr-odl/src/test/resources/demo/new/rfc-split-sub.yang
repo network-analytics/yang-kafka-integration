@@ -1,0 +1,11 @@
+// See rfc-split.yang: the content of the module is moved here, the effective schema does not change -> BC
+submodule rfc-split-sub {
+  yang-version 1.1;
+  belongs-to rfc-split { prefix sp; }
+
+  revision 2025-01-01;
+
+  container c {
+    leaf a { type string; }
+  }
+}

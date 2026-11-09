@@ -1,0 +1,25 @@
+// RFC 7950 s11: "A "status" statement may be added, or changed from "current" to "deprecated" or "obsolete", or
+//      changed from "deprecated" to "obsolete"."
+// Every change below that moves forward is BC; moving backwards is not in the list, so the rule
+//      "Otherwise, if the semantics of any previous definition are changed (i.e., if a non-editorial change is
+//      made to any definition other than those specifically allowed above), then this MUST be achieved by a new
+//      definition with a new identifier." makes it NBC.
+module rfc-status {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:status";
+  prefix st;
+
+  revision 2025-01-01;
+  revision 2024-01-01;
+
+  typedef t { type string; status deprecated; }          // BC: current -> deprecated
+  identity i { status deprecated; }                       // BC: current -> deprecated
+
+  container c {
+    leaf no-status-to-deprecated { type string; status deprecated; }   // BC: "status" added
+    leaf current-to-obsolete { type string; status obsolete; }         // BC: current -> obsolete
+    leaf deprecated-to-obsolete { type string; status obsolete; }      // BC: deprecated -> obsolete
+    leaf obsolete-to-current { type string; status current; }          // NBC: obsolete -> current is not allowed
+    container to-deprecated { status deprecated; leaf x { type string; } }   // BC: current -> deprecated
+  }
+}

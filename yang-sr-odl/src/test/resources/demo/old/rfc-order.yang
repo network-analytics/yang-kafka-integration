@@ -1,0 +1,25 @@
+module rfc-order {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:order";
+  prefix od;
+
+  revision 2024-01-01;
+
+  typedef t1 { type string; }
+  typedef t2 { type int8; }
+
+  container leafs-reordered {
+    leaf a { type string; }
+    leaf b { type string; }
+  }
+  container node-added {
+    leaf a { type string; }
+    leaf b { type string; }
+  }
+  container cases-reordered {
+    choice ch {
+      case x { leaf a { type string; } }
+      case y { leaf b { type string; } }
+    }
+  }
+}

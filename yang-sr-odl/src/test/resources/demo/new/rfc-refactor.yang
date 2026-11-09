@@ -1,0 +1,28 @@
+// RFC 7950 s11: "Any set of data definition nodes may be replaced with another set of syntactically and
+//      semantically equivalent nodes.  For example, a set of leafs may be replaced by a "uses" statement of a
+//      grouping with the same leafs."
+module rfc-refactor {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:refactor";
+  prefix rf;
+
+  revision 2025-01-01;
+  revision 2024-01-01;
+
+  grouping g { leaf a { type string; } leaf b { type int8; } }     // BC: new groupings may be added
+  grouping h { leaf a { type string; } leaf b { type int8; } }
+  grouping inner { leaf b { type int8; } }
+  grouping nested { leaf a { type string; } uses inner; }
+
+  container leafs-to-uses { uses g; }                       // BC: same leafs through a grouping
+  container uses-to-leafs {                                 // BC: the leafs written out again
+    leaf a { type string; }
+    leaf b { type int8; }
+  }
+  container uses-to-other-grouping { uses h; }              // BC: another grouping with the same leafs
+  container uses-to-nested { uses nested; }                 // BC: the same leafs through nested groupings
+  // NBC: leaf a is gone and leaf renamed is a different node, not "semantically equivalent"; "Otherwise, if the
+  //      semantics of any previous definition are changed ... then this MUST be achieved by a new definition with
+  //      a new identifier."  (a rename is a delete plus an add)
+  container node-renamed { leaf renamed { type string; } }
+}

@@ -1,0 +1,28 @@
+module rfc-if-feature {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:if-feature";
+  prefix ff;
+
+  revision 2025-01-01;
+  revision 2024-01-01;
+
+  feature f;
+
+  // RFC 7950 s11: "An "if-feature" statement may be removed, provided its node is not mandatory (Section 3)."
+  container c {
+    leaf removed { type string; }                                    // BC: not mandatory
+    // NBC: the node is mandatory, so servers without feature f would suddenly require it
+    leaf removed-from-mandatory { type string; mandatory true; }
+    // NBC: adding an if-feature is not in the list ("Otherwise, if the semantics of any previous definition are
+    //      changed ... then this MUST be achieved by a new definition with a new identifier."): servers without
+    //      feature f would lose the leaf
+    leaf added { if-feature f; type string; }
+    container container-removed {                                    // BC: not mandatory
+      leaf x { type string; }
+    }
+    container container-added {                                      // NBC: same as "added"
+      if-feature f;
+      leaf x { type string; }
+    }
+  }
+}

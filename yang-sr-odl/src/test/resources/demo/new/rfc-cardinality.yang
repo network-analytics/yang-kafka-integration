@@ -1,0 +1,46 @@
+module rfc-cardinality {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:cardinality";
+  prefix cd;
+
+  revision 2025-01-01;
+  revision 2024-01-01;
+
+  container c {
+    // BC - RFC 7950 s11: "A "mandatory" statement may be removed or changed from "true" to "false"."
+    leaf mandatory-removed { type string; }
+    leaf mandatory-to-false { type string; mandatory false; }
+    // NBC - false -> true is the opposite direction, which the RFC does not allow ("Otherwise, if the semantics
+    //      of any previous definition are changed ... then this MUST be achieved by a new definition with a new
+    //      identifier."): old clients which do not send the leaf would now be invalid
+    leaf optional-to-mandatory { type string; mandatory true; }
+
+    // BC - RFC 7950 s11: "A "min-elements" statement may be removed, or changed to require fewer elements."
+    list min-lowered {                                       // min-elements 3 -> 2
+      key k;
+      leaf k { type string; }
+      min-elements 2;
+    }
+    // BC - RFC 7950 s11: "A "max-elements" statement may be removed, or changed to allow more elements."
+    list max-raised {                                        // max-elements 5 -> 9
+      key k;
+      leaf k { type string; }
+      max-elements 9;
+    }
+    list max-unbounded {                                     // max-elements 5 -> unbounded
+      key k;
+      leaf k { type string; }
+      max-elements unbounded;
+    }
+    // BC - both rules above: min-elements 2 -> 1 requires fewer, max-elements 2 -> 3 allows more
+    leaf-list leaf-list-limits {
+      type string;
+      min-elements 1;
+      max-elements 3;
+    }
+    // BC - RFC 7950 s11: "A "mandatory" statement may be removed ...", here on a choice
+    choice mandatory-choice {
+      leaf x { type string; }
+    }
+  }
+}

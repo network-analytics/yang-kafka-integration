@@ -1,0 +1,28 @@
+module demo-a {
+  yang-version 1.1;
+  namespace "urn:demo:a";
+  prefix a;
+
+  revision 2024-06-01;
+  revision 2024-01-01;
+
+  container system {
+    leaf name {
+      type string;
+    }
+
+    // NBC - RFC 7950 s11: "...an int8 type cannot be replaced by an int16, since the syntax would change."
+    //       (uint16 -> uint8 narrows the type: old values above 255 are no longer valid)
+    leaf mtu {
+      type uint8;
+    }
+    // NBC - not in the list of allowed changes: "Otherwise, if the semantics of any previous definition are
+    //       changed ... then this MUST be achieved by a new definition with a new identifier."
+    //       (leaf legacy is removed, clients of the old revision still use it)
+    // BC  - RFC 7950 s11: "New data definition statements may be added if they do not add mandatory nodes
+    //       (Section 3) to existing nodes ..."  (optional leaf description)
+    leaf description {
+      type string;
+    }
+  }
+}

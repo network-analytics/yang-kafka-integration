@@ -1,0 +1,21 @@
+module rfc-new-nodes {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:new-nodes";
+  prefix nn;
+
+  revision 2024-01-01;
+
+  feature old-feature;
+
+  list entries {
+    key k;
+    leaf k { type string; }
+  }
+
+  container c {
+    leaf a { type string; }
+    choice ch {
+      case one { leaf one { type string; } }
+    }
+  }
+}

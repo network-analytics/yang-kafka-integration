@@ -1,0 +1,24 @@
+module rfc-must-when {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:must-when";
+  prefix mw;
+
+  revision 2025-01-01;
+  revision 2024-01-01;
+
+  // RFC 7950 s11: "A "must" statement may be removed or its constraint relaxed."
+  // RFC 7950 s11: "A "when" statement may be removed or its constraint relaxed."
+  container c {
+    leaf switch { type string; }
+    leaf must-removed { type string; }                                        // BC: the must is removed
+    // UNKNOWN: the RFC allows a relaxed constraint, but the comparator can not decide whether
+    //      "string-length(.) > 2" is more or less restrictive than "string-length(.) > 1" (it does not
+    //      evaluate XPath)
+    leaf must-replaced { type string; must "string-length(.) > 2"; }
+    // BC: the expression is written differently but is the same constraint, nothing is tightened
+    leaf must-reformatted { type string; must "string-length( . )  >  1"; }
+    leaf when-removed { type string; }                                        // BC: the when is removed
+    // UNKNOWN: same as must-replaced, "../switch = 'off'" can not be compared to "../switch = 'on'"
+    leaf when-replaced { type string; when "../switch = 'off'"; }
+  }
+}

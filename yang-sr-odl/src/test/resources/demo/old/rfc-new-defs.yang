@@ -1,0 +1,11 @@
+module rfc-new-defs {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:new-defs";
+  prefix nd;
+
+  revision 2024-01-01;
+
+  container c {
+    leaf a { type string; }
+  }
+}

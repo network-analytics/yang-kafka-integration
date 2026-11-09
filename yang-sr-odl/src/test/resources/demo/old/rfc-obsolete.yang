@@ -1,0 +1,16 @@
+module rfc-obsolete {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:obsolete";
+  prefix obs;
+
+  revision 2024-01-01;
+
+  typedef old-type { type string; status obsolete; }
+  identity old-id { status obsolete; }
+
+  container c {
+    leaf keep { type string; }
+    leaf gone-leaf { type string; status obsolete; }
+    container gone-container { status obsolete; }
+  }
+}

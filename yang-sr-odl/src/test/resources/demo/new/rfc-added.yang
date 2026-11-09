@@ -1,0 +1,15 @@
+// BC - a new module (rfc-added exists only in the new folder). Pair of old/rfc-gone.yang, which is what a rename
+//      of a module looks like; the rename itself is the NBC part, see that file for the quote.
+// RFC 7950 s11: "Note that definitions contained in a module are available to be imported by any other module
+//      and are referenced in "import" statements via the module name.  Thus, a module name MUST NOT be changed."
+module rfc-added {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:added";
+  prefix added;
+
+  revision 2025-01-01;
+
+  container c {
+    leaf a { type string; }
+  }
+}

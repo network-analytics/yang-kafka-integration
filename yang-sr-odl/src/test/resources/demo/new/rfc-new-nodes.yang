@@ -1,0 +1,79 @@
+// RFC 7950 s11: "New data definition statements may be added if they do not add mandatory nodes (Section 3) to
+//      existing nodes or at the top level in a module or submodule, or if they are conditionally dependent on a
+//      new feature (i.e., have an "if-feature" statement that refers to a new feature)."
+// RFC 7950 s11: "A new "case" statement may be added."
+module rfc-new-nodes {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:new-nodes";
+  prefix nn;
+
+  revision 2025-01-01;
+  revision 2024-01-01;
+
+  feature old-feature;
+  feature new-feature;     // BC: "New typedefs, groupings, rpcs, notifications, extensions, features, and
+                           //      identities may be added."
+
+  list entries {
+    key k;
+    leaf k { type string; }
+    // NBC: adds a mandatory node to an existing node
+    leaf mandatory-in-existing-list { type string; mandatory true; }
+  }
+
+  container c {
+    leaf a { type string; }
+    choice ch {
+      case one { leaf one { type string; } }
+      case two { leaf two { type string; } }                           // BC: a new "case" statement
+      leaf shorthand { type string; }                                  // BC: a new (shorthand) case
+    }
+
+    // BC: new data definitions which are not mandatory
+    leaf optional-leaf { type string; }
+    leaf with-default { type string; default d; }
+    leaf-list optional-leaf-list { type string; }
+    container optional-container { leaf x { type string; } }
+    list optional-list { key k; leaf k { type string; } }
+    choice optional-choice { case x { leaf x { type string; } } }
+    anydata optional-anydata;
+    anyxml optional-anyxml;
+    // BC: a mandatory leaf inside a presence container is only required if the container exists (Section 3
+    //      defines mandatory nodes so that they do not count below a presence container)
+    container presence-container {
+      presence "p";
+      leaf m { type string; mandatory true; }
+    }
+    // BC: "...or if they are conditionally dependent on a new feature": old servers/clients do not have it
+    leaf mandatory-of-new-feature {
+      if-feature new-feature;
+      type string;
+      mandatory true;
+    }
+
+    // NBC: each of the following adds a mandatory node (Section 3) to an existing node
+    leaf mandatory-leaf { type string; mandatory true; }
+    choice mandatory-choice {
+      mandatory true;
+      leaf y { type string; }
+    }
+    list min-list {                                                    // min-elements > 0 is mandatory
+      key k;
+      leaf k { type string; }
+      min-elements 1;
+    }
+    container plain-container {                                        // a non-presence container with a
+      leaf m { type string; mandatory true; }                          // mandatory leaf is mandatory itself
+    }
+    // NBC: the feature is not new (old-feature existed), so the exception does not apply
+    leaf mandatory-of-old-feature {
+      if-feature old-feature;
+      type string;
+      mandatory true;
+    }
+  }
+
+  container new-top-level { leaf b { type string; } }                  // BC: optional, not mandatory
+  // NBC: "...or at the top level in a module or submodule"
+  leaf mandatory-top-level { type string; mandatory true; }
+}

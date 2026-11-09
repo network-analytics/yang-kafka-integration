@@ -1,0 +1,20 @@
+module rfc-type-replace {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:type-replace";
+  prefix tr;
+
+  revision 2024-01-01;
+
+  typedef shared { type int8; }
+
+  container c {
+    leaf inline-to-typedef { type int8 { range "1..5"; } }
+    leaf typedef-to-chain { type tr:shared; }
+    leaf int8-to-int16 { type int8; }
+    leaf int32-to-uint32 { type int32; }
+    leaf string-to-int32 { type string; }
+    leaf boolean-to-string { type boolean; }
+    leaf enum-to-string { type enumeration { enum a; } }
+    leaf decimal-digits { type decimal64 { fraction-digits 2; } }
+  }
+}

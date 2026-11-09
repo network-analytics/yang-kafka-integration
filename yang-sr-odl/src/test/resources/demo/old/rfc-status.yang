@@ -1,0 +1,18 @@
+module rfc-status {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:status";
+  prefix st;
+
+  revision 2024-01-01;
+
+  typedef t { type string; }
+  identity i;
+
+  container c {
+    leaf no-status-to-deprecated { type string; }
+    leaf current-to-obsolete { type string; status current; }
+    leaf deprecated-to-obsolete { type string; status deprecated; }
+    leaf obsolete-to-current { type string; status obsolete; }
+    container to-deprecated { leaf x { type string; } }
+  }
+}

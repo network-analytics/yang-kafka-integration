@@ -1,0 +1,18 @@
+// BC - RFC 7950 s11: "For any published change, a new "revision" statement (Section 7.1.9) MUST be included in
+//      front of the existing "revision" statements."
+// BC - RFC 7950 s11: "The "prefix" statement may be changed, provided all local uses of the prefix are also
+//      changed."  (here idn -> idn2, and the use idn:t -> idn2:t)
+module rfc-identity {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:identity";
+  prefix idn2;
+
+  revision 2025-01-01;
+  revision 2024-01-01;
+
+  typedef t { type int8; }
+
+  container c {
+    leaf a { type idn2:t; }
+  }
+}

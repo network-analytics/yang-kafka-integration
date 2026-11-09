@@ -1,0 +1,16 @@
+module rfc-must-when {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:must-when";
+  prefix mw;
+
+  revision 2024-01-01;
+
+  container c {
+    leaf switch { type string; }
+    leaf must-removed { type string; must "string-length(.) > 1"; }
+    leaf must-replaced { type string; must "string-length(.) > 1"; }
+    leaf must-reformatted { type string; must "string-length(.)>1"; }
+    leaf when-removed { type string; when "../switch = 'on'"; }
+    leaf when-replaced { type string; when "../switch = 'on'"; }
+  }
+}

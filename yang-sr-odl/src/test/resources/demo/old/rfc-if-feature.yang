@@ -1,0 +1,22 @@
+module rfc-if-feature {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:if-feature";
+  prefix ff;
+
+  revision 2024-01-01;
+
+  feature f;
+
+  container c {
+    leaf removed { if-feature f; type string; }
+    leaf removed-from-mandatory { if-feature f; type string; mandatory true; }
+    leaf added { type string; }
+    container container-removed {
+      if-feature f;
+      leaf x { type string; }
+    }
+    container container-added {
+      leaf x { type string; }
+    }
+  }
+}

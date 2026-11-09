@@ -1,0 +1,26 @@
+module rfc-identityref {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:identityref";
+  prefix ir;
+
+  revision 2025-01-01;
+  revision 2024-01-01;
+
+  identity a;
+  identity b;
+  // BC - RFC 7950 s11: "A "base" statement may be added to an "identity" statement."
+  identity base-added { base a; base b; }
+  // NBC - a base is removed from an identity (and another one added): not allowed, derived identities
+  //      would no longer match "Otherwise, if the semantics of any previous definition are changed ... then
+  //      this MUST be achieved by a new definition with a new identifier."
+  identity base-changed { base b; }
+
+  container c {
+    // BC - RFC 7950 s11: "A "base" statement may be removed from an "identityref" type, provided there is at
+    //      least one "base" statement left."
+    leaf two-bases-to-one { type identityref { base a; } }
+    // NBC - base a is replaced by base b: a value derived from a only is no longer valid; the new base is a
+    //      change which is not allowed above ("Otherwise ...")
+    leaf base-replaced { type identityref { base b; } }
+  }
+}

@@ -1,0 +1,11 @@
+module rfc-namespace {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:namespace";
+  prefix ns;
+
+  revision 2024-01-01;
+
+  container c {
+    leaf a { type string; }
+  }
+}

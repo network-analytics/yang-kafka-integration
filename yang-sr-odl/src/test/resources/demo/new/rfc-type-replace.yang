@@ -1,0 +1,29 @@
+// RFC 7950 s11: "A "type" statement may be replaced with another "type" statement that does not change the syntax
+//      or semantics of the type.  For example, an inline type definition may be replaced with a typedef, but an
+//      int8 type cannot be replaced by an int16, since the syntax would change."
+module rfc-type-replace {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:type-replace";
+  prefix tr;
+
+  revision 2025-01-01;
+  revision 2024-01-01;
+
+  typedef shared { type int8; }
+  typedef range5 { type int8 { range "1..5"; } }
+  typedef base-int { type int8; }
+  typedef chained { type tr:base-int; }
+  // BC for the typedefs above: "New typedefs, groupings, rpcs, notifications, extensions, features, and
+  //      identities may be added."
+
+  container c {
+    leaf inline-to-typedef { type tr:range5; }                       // BC: inline type -> typedef, same type
+    leaf typedef-to-chain { type tr:chained; }                       // BC: typedef -> typedef of a typedef, int8
+    leaf int8-to-int16 { type int16; }                               // NBC: the syntax would change
+    leaf int32-to-uint32 { type uint32; }                            // NBC: the syntax would change
+    leaf string-to-int32 { type int32; }                             // NBC: the syntax would change
+    leaf boolean-to-string { type string; }                          // NBC: the syntax would change
+    leaf enum-to-string { type string; }                             // NBC: the syntax would change
+    leaf decimal-digits { type decimal64 { fraction-digits 3; } }    // NBC: values are scaled differently
+  }
+}

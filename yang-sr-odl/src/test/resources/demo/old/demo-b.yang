@@ -1,0 +1,19 @@
+module demo-b {
+  yang-version 1.1;
+  namespace "urn:demo:b";
+  prefix b;
+
+  import demo-types { prefix t; }
+
+  revision 2024-01-01;
+
+  list interface {
+    key "name";
+    leaf name {
+      type string;
+    }
+    leaf address {
+      type t:ip-text;
+    }
+  }
+}

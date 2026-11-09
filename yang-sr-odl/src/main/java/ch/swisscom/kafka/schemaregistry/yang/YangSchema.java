@@ -8,6 +8,7 @@ import io.confluent.kafka.schemaregistry.client.rest.entities.SchemaEntity;
 import io.confluent.kafka.schemaregistry.client.rest.entities.SchemaReference;
 import org.opendaylight.yangtools.yang.model.api.EffectiveModelContext;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -120,16 +121,18 @@ public class YangSchema implements ParsedSchema {
     /**
      * Checks this (the new) module against the previous one with the rules of RFC 7950 section 11. A submodule has no
      * effective model of its own, it is part of the module which includes it, so there is nothing to compare.
+     *
+     * <p>The list is modifiable: for FULL the registry adds the reasons of the second direction to the first one.
      */
     @Override
     public List<String> isBackwardCompatible(ParsedSchema previousSchema) {
         if (!(previousSchema instanceof YangSchema previous)) {
-            return Collections.singletonList("Incompatible schema types");
+            return new ArrayList<>(List.of("Incompatible schema types"));
         }
         if (context == null || previous.context == null) {
-            return Collections.emptyList();
+            return new ArrayList<>();
         }
-        return compatibilityChecker.check(previous.context, previous.name(), context, name());
+        return new ArrayList<>(compatibilityChecker.check(previous.context, previous.name(), context, name()));
     }
 
     @Override

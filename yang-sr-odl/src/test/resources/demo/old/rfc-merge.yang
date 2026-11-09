@@ -1,0 +1,9 @@
+module rfc-merge {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:merge";
+  prefix mg;
+
+  include rfc-merge-sub;
+
+  revision 2024-01-01;
+}

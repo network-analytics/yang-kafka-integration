@@ -1,0 +1,37 @@
+module rfc-cardinality {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:cardinality";
+  prefix cd;
+
+  revision 2024-01-01;
+
+  container c {
+    leaf mandatory-removed { type string; mandatory true; }
+    leaf mandatory-to-false { type string; mandatory true; }
+    leaf optional-to-mandatory { type string; }
+    list min-lowered {
+      key k;
+      leaf k { type string; }
+      min-elements 3;
+    }
+    list max-raised {
+      key k;
+      leaf k { type string; }
+      max-elements 5;
+    }
+    list max-unbounded {
+      key k;
+      leaf k { type string; }
+      max-elements 5;
+    }
+    leaf-list leaf-list-limits {
+      type string;
+      min-elements 2;
+      max-elements 2;
+    }
+    choice mandatory-choice {
+      mandatory true;
+      leaf x { type string; }
+    }
+  }
+}

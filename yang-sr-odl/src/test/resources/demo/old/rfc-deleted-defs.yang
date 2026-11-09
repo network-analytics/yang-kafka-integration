@@ -1,0 +1,20 @@
+module rfc-deleted-defs {
+  yang-version 1.1;
+  namespace "urn:demo:rfc:deleted-defs";
+  prefix dd;
+
+  revision 2024-01-01;
+
+  typedef t { type string; }
+  grouping g { leaf b { type string; } }
+  extension e;
+  feature f;
+  identity i;
+  rpc r { input { leaf i { type string; } } }
+  notification n { leaf i { type string; } }
+
+  container c {
+    leaf a { type string; }
+    action act { }
+  }
+}
