@@ -7,6 +7,8 @@ public enum ParseErrorReason {
 
   UNRESOLVED_IMPORTS("unresolvedImports"),
 
+  MISSING_REVISION("missingRevision"),
+
   VALIDATION_ERROR("validationError"),
 
   UNEXPECTED("unexpected");

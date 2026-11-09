@@ -68,7 +68,7 @@ public class YangSchemaProvider extends AbstractSchemaProvider {
     public ParsedSchema parseSchemaOrElseThrow(Schema schema, boolean isNew, boolean normalize) {
         metrics.recordRequest();
         try {
-            return parse(schema);
+            return parse(schema, isNew);
         } catch (RuntimeException e) {
             throw e;
         } catch (Exception e) {
@@ -78,8 +78,11 @@ public class YangSchemaProvider extends AbstractSchemaProvider {
         }
     }
 
-    private YangSchema parse(Schema schema) throws IOException {
+    private YangSchema parse(Schema schema, boolean isNew) throws IOException {
         ParsedSource main = parseSource(schema.getSubject(), schema.getSchema());
+        if (isNew) {
+            requireRevision(schema.getSubject(), main);
+        }
         if (main.info() instanceof SourceInfo.Submodule) {
             return new YangSchema(
                 schema.getSchema(),
@@ -114,6 +117,19 @@ public class YangSchemaProvider extends AbstractSchemaProvider {
 
         return new YangSchema(schema.getSchema(), built.mainName(), schema.getVersion(), built.context(),
                 schema.getReferences(), schema.getMetadata(), schema.getRuleSet(), compatibilityChecker);
+    }
+
+    /**
+     * RFC 7950 requires a "revision" for every published module, it tells a change apart from the version before.
+     */
+    private void requireRevision(String subject, ParsedSource main) {
+        if (main.info() == null || main.info().latestRevision() != null) {
+            return;
+        }
+        log.warn("YANG schema for subject {} has no revision statement", subject);
+        metrics.recordParseError(ParseErrorReason.MISSING_REVISION);
+        throw new RuntimeException("Invalid YANG schema, subject: " + subject + ": " + main.name()
+                + " has no revision statement which is required by RFC 7950");
     }
 
     private record BuiltModel(EffectiveModelContext context, String mainName) {
