@@ -3,14 +3,12 @@ package ch.swisscom.kafka.schemaregistry.util;
 import java.lang.management.ManagementFactory;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
-import java.util.function.IntSupplier;
 import javax.management.MBeanServer;
 import javax.management.MalformedObjectNameException;
 import javax.management.ObjectName;
 import javax.management.StandardMBean;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 
 public class YangSchemaProviderMetrics {
 
@@ -25,7 +23,8 @@ public class YangSchemaProviderMetrics {
   private final AtomicLong compatibleCount = new AtomicLong();
   private final AtomicLong incompatibleCount = new AtomicLong();
 
-  private final ConcurrentHashMap<ParseErrorReason, AtomicLong> parseErrorCounts = new ConcurrentHashMap<>();
+  private final ConcurrentHashMap<ParseErrorReason, AtomicLong> parseErrorCounts =
+      new ConcurrentHashMap<>();
 
   public YangSchemaProviderMetrics() {
     ObjectName name = buildObjectName(DOMAIN + ":type=SchemaCache");
@@ -55,14 +54,17 @@ public class YangSchemaProviderMetrics {
   }
 
   private AtomicLong getOrRegisterParseErrorCounter(ParseErrorReason reason) {
-    return parseErrorCounts.computeIfAbsent(reason, r -> {
-      AtomicLong counter = new AtomicLong();
-      ObjectName name = buildObjectName(DOMAIN + ":type=SchemaParseError,reason=" + r.label());
-      if (name != null) {
-        registerMBean(name, (ParseErrorMetricsMBean) counter::get, ParseErrorMetricsMBean.class, false);
-      }
-      return counter;
-    });
+    return parseErrorCounts.computeIfAbsent(
+        reason,
+        r -> {
+          AtomicLong counter = new AtomicLong();
+          ObjectName name = buildObjectName(DOMAIN + ":type=SchemaParseError,reason=" + r.label());
+          if (name != null) {
+            registerMBean(
+                name, (ParseErrorMetricsMBean) counter::get, ParseErrorMetricsMBean.class, false);
+          }
+          return counter;
+        });
   }
 
   private static ObjectName buildObjectName(String name) {
@@ -74,7 +76,8 @@ public class YangSchemaProviderMetrics {
     }
   }
 
-  private <T> void registerMBean(ObjectName name, T mbean, Class<T> mbeanInterface, boolean isMXBean) {
+  private <T> void registerMBean(
+      ObjectName name, T mbean, Class<T> mbeanInterface, boolean isMXBean) {
     try {
       if (mBeanServer.isRegistered(name)) {
         mBeanServer.unregisterMBean(name);
@@ -84,7 +87,6 @@ public class YangSchemaProviderMetrics {
       log.warn("Failed to register JMX MBean '{}'", name, e);
     }
   }
-
 
   public interface YangSchemaProviderMetricsMBean {
     long getTotalRequestCount();

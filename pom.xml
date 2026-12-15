@@ -79,6 +79,9 @@
         <yang-comparator.version>1.0.0</yang-comparator.version>
         <yang-comparator-yangtools.version>1.0.0</yang-comparator-yangtools.version>
         <spotless.version>2.43.0</spotless.version>
+        <google-java-format.version>1.28.0</google-java-format.version>
+        <!-- The test provider of surefire, a module with JUnit 5 tests overrides it with surefire-junit-platform -->
+        <surefire.provider>surefire-junit4</surefire.provider>
         <confluent.version>7.4.13</confluent.version>
         <junit.version>4.13.2</junit.version>
         <kafka.scala.version>2.13</kafka.scala.version>
@@ -86,8 +89,97 @@
         <kafka.streams.version>4.0.1</kafka.streams.version>
         <jackson.cbor.version>2.16.0</jackson.cbor.version>
         <antlr4.runtime.version>4.11.1</antlr4.runtime.version>
-        <guava.version>32.0.1-jre</guava.version>
+        <guava.version>33.7.2-jre</guava.version>
+        <jackson.version>2.22.3</jackson.version>
+        <jackson.annotations.version>2.22</jackson.annotations.version>
+        <json.version>20260719</json.version>
+        <commons-lang3.version>3.18.0</commons-lang3.version>
+        <log4j.version>2.25.5</log4j.version>
+        <poi.version>5.4.1</poi.version>
+        <netty.version>4.1.137.Final</netty.version>
+        <zookeeper.version>3.8.6</zookeeper.version>
+        <jose4j.version>0.9.6</jose4j.version>
+        <snappy.version>1.1.10.9</snappy.version>
+        <mina.version>2.2.8</mina.version>
     </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-bom</artifactId>
+                <version>${netty.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-core</artifactId>
+                <version>${jackson.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-databind</artifactId>
+                <version>${jackson.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-annotations</artifactId>
+                <version>${jackson.annotations.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>${guava.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.json</groupId>
+                <artifactId>json</artifactId>
+                <version>${json.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-lang3</artifactId>
+                <version>${commons-lang3.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.logging.log4j</groupId>
+                <artifactId>log4j-api</artifactId>
+                <version>${log4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi</artifactId>
+                <version>${poi.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi-ooxml</artifactId>
+                <version>${poi.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.zookeeper</groupId>
+                <artifactId>zookeeper</artifactId>
+                <version>${zookeeper.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.bitbucket.b_c</groupId>
+                <artifactId>jose4j</artifactId>
+                <version>${jose4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.xerial.snappy</groupId>
+                <artifactId>snappy-java</artifactId>
+                <version>${snappy.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.mina</groupId>
+                <artifactId>mina-core</artifactId>
+                <version>${mina.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
 
     <modules>
         <module>yang-schema-registry-plugin</module>
@@ -159,7 +251,7 @@
 
                         <!-- apply a specific flavor of google-java-format and reflow long strings -->
                         <googleJavaFormat>
-                            <version>1.25.2</version>
+                            <version>${google-java-format.version}</version>
                             <formatJavadoc>true</formatJavadoc>
                         </googleJavaFormat>
                     </java>
@@ -180,7 +272,7 @@
                 <dependencies>
                     <dependency>
                         <groupId>org.apache.maven.surefire</groupId>
-                        <artifactId>surefire-junit4</artifactId>
+                        <artifactId>${surefire.provider}</artifactId>
                         <version>3.5.2</version>
                     </dependency>
                 </dependencies>

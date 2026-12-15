@@ -23,4 +23,3 @@ public enum ParseErrorReason {
     return label;
   }
 }
-

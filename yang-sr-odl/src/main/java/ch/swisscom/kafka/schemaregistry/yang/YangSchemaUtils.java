@@ -4,8 +4,7 @@ import org.opendaylight.yangtools.yang.model.api.meta.EffectiveStatement;
 
 // TODO: disable it in production - recursive tree walk, heavy for large modules
 public final class YangSchemaUtils {
-  private YangSchemaUtils() {
-  }
+  private YangSchemaUtils() {}
 
   public static long countStatements(EffectiveStatement<?, ?> statement) {
     long count = 1;
@@ -15,4 +14,3 @@ public final class YangSchemaUtils {
     return count;
   }
 }
-
